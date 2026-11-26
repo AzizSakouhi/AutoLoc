@@ -4,13 +4,18 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.autoloc.domain.enums.StatutReservation;
+import tn.esprit.autoloc.service.IContratService;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.autoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.autoloc.web.dto.TopClientDTO;
 import tn.esprit.autoloc.web.validator.ReservationRequestValidator;
 
 import java.util.List;
@@ -23,6 +28,7 @@ public class ReservationController {
 
     private final IReservationService reservationService;
     private final ReservationRequestValidator reservationRequestValidator;
+    private final IContratService contratService;
 
     @Operation(summary = "Lister les réservations")
     @GetMapping
@@ -62,5 +68,22 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+    @Operation(summary = "Réservations par statut")
+    @GetMapping("/statut")
+    public ResponseEntity<List<ReservationResponseDTO>> findByStatut(@RequestParam StatutReservation statut) {
+        return ResponseEntity.ok(reservationService.findByStatut(statut));
+    }
+
+    @Operation(summary = "Top clients par nombre de réservations")
+    @GetMapping("/top-clients")
+    public ResponseEntity<List<TopClientDTO>> topClients(@RequestParam(defaultValue = "5") int limit) {
+        return ResponseEntity.ok(reservationService.topClients(PageRequest.of(0, limit)));
+    }
+
+    @Operation(summary = "Chiffre d'affaires par agence")
+    @GetMapping("/chiffre-affaires-agences")
+    public ResponseEntity<List<ChiffreAffaireAgenceDTO>> chiffreAffaireParAgence() {
+        return ResponseEntity.ok(contratService.chiffreAffaireParAgence());
     }
 }

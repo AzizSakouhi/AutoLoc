@@ -7,9 +7,11 @@ import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IContratRepository;
 import tn.esprit.autoloc.service.IContratService;
+import tn.esprit.autoloc.web.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.autoloc.web.dto.ContratDTO;
 import tn.esprit.autoloc.web.mapper.ContratMapper;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -45,6 +47,7 @@ public class ContratServiceImpl implements IContratService {
         Contrat existant = chercher(id);
         existant.setDateSignature(dto.getDateSignature());
         existant.setMontantTotal(dto.getMontantTotal());
+        existant.setDateEcheance(dto.getDateEcheance());
         if (dto.getValide() != null) {
             existant.setValide(dto.getValide());
         }
@@ -62,5 +65,17 @@ public class ContratServiceImpl implements IContratService {
     private Contrat chercher(Long id) {
         return contratRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    }
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChiffreAffaireAgenceDTO> chiffreAffaireParAgence() {
+        return contratRepository.chiffreAffaireParAgence();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> trouverContratsAEcheanceProche(LocalDate aujourdhui, LocalDate dateLimite) {
+        return contratRepository.trouverContratsAEcheanceProche(aujourdhui, dateLimite)
+                .stream().map(contratMapper::toDto).toList();
     }
 }

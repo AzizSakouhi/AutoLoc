@@ -64,4 +64,11 @@ public class ClientServiceImpl implements IClientService {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Client", id));
     }
+    @Override
+    @Transactional(readOnly = true)
+    public ClientDTO findByEmail(String email) {
+        return clientRepository.findByEmail(email)
+                .map(clientMapper::toDto)
+                .orElseThrow(() -> new ResourceNotFoundException("Client introuvable avec l'email " + email));
+    }
 }

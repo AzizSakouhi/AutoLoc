@@ -50,4 +50,9 @@ public class ClientController {
     public void deleteById(@PathVariable Long id) {
         clientService.deleteById(id);
     }
+    @Operation(summary = "Rechercher un client par email")
+    @GetMapping("/email")
+    public ResponseEntity<ClientDTO> findByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(clientService.findByEmail(email));
+    }
 }

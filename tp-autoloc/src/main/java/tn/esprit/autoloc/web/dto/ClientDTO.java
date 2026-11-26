@@ -18,4 +18,5 @@ public class ClientDTO {
     private String telephone;
     private String numPermis;
     private LocalDate dateInscription;
+
 }

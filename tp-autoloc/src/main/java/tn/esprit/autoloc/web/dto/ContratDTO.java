@@ -12,5 +12,6 @@ public class ContratDTO {
     @PositiveOrZero(message = "Le montant total ne peut pas être négatif")
     private BigDecimal montantTotal;
     private Boolean valide;
+    private LocalDate dateEcheance;
     private Long reservationId;
 }

@@ -27,6 +27,7 @@ public class Contrat {
     private LocalDate dateSignature;
     private BigDecimal montantTotal;
     private boolean valide;
+    private LocalDate dateEcheance;
 
     @OneToOne(mappedBy = "contrat")
     @JsonIgnore
